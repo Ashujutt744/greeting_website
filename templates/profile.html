@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>{{ user[1] }}</h2>
+
+<p>Email: {{ user[2] }}</p>
+
+{% if user["image"] %}
+    <img src="{{ url_for('static', filename='uploads/' + user['image']) }}" width="150">
+{% else %}
+    <p>No Image</p>
+{% endif %}
+<br><br>
+
+<a href="/logout">Logout</a>
+
+</body>
+</html>

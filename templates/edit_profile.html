@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Edit Profile</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-left">
+
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+
+    </div>
+
+    <div class="nav-right">
+
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+        <a href="/portfolio">Portfolio</a>
+
+    </div>
+
+</nav>
+
+
+<!-- FLASH MESSAGES -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+
+      <div class="flash {{ category }}">
+          {{ message }}
+      </div>
+
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
+<!-- EDIT PROFILE FORM -->
+<div class="form-box">
+
+    <h2>Edit Profile ✏️</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <!-- NAME -->
+        <input
+            type="text"
+            name="name"
+            value="{{ user['name'] }}"
+            placeholder="Enter Name"
+            required
+        >
+
+        <!-- BIO -->
+        <textarea
+            name="bio"
+            placeholder="Enter Bio"
+        >{{ user['bio'] }}</textarea>
+
+        <!-- IMAGE -->
+        <input type="file" name="image">
+
+        <button type="submit">
+            Update Profile
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

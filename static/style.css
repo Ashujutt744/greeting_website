@@ -1,0 +1,304 @@
+* {
+    box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+    background: #f4f4f4;
+    transition: 0.3s;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+    background: black;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+.main {
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   PROFILE IMAGE
+========================= */
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* =========================
+   PROJECT IMAGE
+========================= */
+.project-img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* =========================
+   SKILLS
+========================= */
+.skills span {
+    display: inline-block;
+    background: black;
+    color: white;
+    padding: 6px 12px;
+    margin: 5px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* =========================
+   FORM BOX
+========================= */
+.form-box {
+    width: 350px;
+    margin: 50px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   INPUTS
+========================= */
+input,
+textarea {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+    padding: 10px 15px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* =========================
+   PROJECT BOX
+========================= */
+.project-box {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+    height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-box {
+    background: white;
+    width: 400px;
+    padding: 40px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.hero-box h1 {
+    margin-bottom: 15px;
+}
+
+.hero-box p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   ABOUT PAGE
+========================= */
+.about-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+.about-card {
+    background: white;
+    width: 500px;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.about-card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+.login-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    width: 320px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.login-card input {
+    width: 100%;
+}
+
+/* =========================
+   FLASH MESSAGES (NEW)
+========================= */
+.flash {
+    padding: 10px;
+    margin: 15px auto;
+    width: 80%;
+    text-align: center;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.flash.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.flash.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+.dark {
+    background: #121212;
+    color: white;
+}
+
+.dark .card,
+.dark .form-box,
+.dark .navbar,
+.dark .about-card,
+.dark .hero-box,
+.dark .login-card {
+    background: #1e1e1e;
+    color: white;
+}
+
+.dark .navbar a {
+    color: white;
+}
+
+.dark .skills span {
+    background: white;
+    color: black;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navbar a {
+        display: block;
+        margin: 5px 0;
+    }
+
+    .hero-box {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .main {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .skills span {
+        display: block;
+        margin: 5px auto;
+    }
+}

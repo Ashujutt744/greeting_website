@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Login</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-left">
+
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+
+    </div>
+
+    <div class="nav-right">
+
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+        <a href="/portfolio">Portfolio</a>
+
+    </div>
+
+</nav>
+
+
+<!-- FLASH MESSAGES -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+
+      <div class="flash {{ category }}">
+          {{ message }}
+      </div>
+
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
+<!-- LOGIN CENTER BOX -->
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h1>Login</h1>
+
+        <form method="POST">
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter Email"
+                required
+            >
+
+            <!-- PASSWORD WITH TOGGLE -->
+            <div style="position: relative;">
+
+                <input
+                    type="password"
+                    id="login_password"
+                    name="password"
+                    placeholder="Enter Password"
+                    required
+                >
+
+                <button type="button"
+                    onclick="togglePassword('login_password')"
+                    style="position:absolute; right:10px; top:8px; background:none; border:none; cursor:pointer;">
+                    👁
+                </button>
+
+            </div>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+function togglePassword(id) {
+    var input = document.getElementById(id);
+
+    if (input.type === "password") {
+        input.type = "text";
+    } else {
+        input.type = "password";
+    }
+}
+</script>
+
+</body>
+</html>

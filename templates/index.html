@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Home</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-left">
+
+        <a href="/">Home</a>
+
+        <a href="/about">About</a>
+
+        <a href="/contact">Contact</a>
+
+    </div>
+
+    <div class="nav-right">
+
+        <a href="/login">Login</a>
+
+        <a href="/register">Register</a>
+
+        <!-- FIXED: session compatible -->
+        <a href="/portfolio">Portfolio</a>
+
+    </div>
+
+</nav>
+
+<!-- HERO SECTION -->
+<div class="hero">
+
+    <div class="hero-box">
+
+        <h1>Welcome To My Website 👋</h1>
+
+        <p>
+            Create your professional portfolio website easily
+        </p>
+
+        <a href="/register">
+
+            <button>
+                Get Started
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
