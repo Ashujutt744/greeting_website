@@ -5,8 +5,7 @@
 
     <title>Contact</title>
 
-    <link rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 </head>
 
@@ -33,18 +32,30 @@
 
 </nav>
 
-<!-- CONTACT CARD -->
+<!-- CONTACT FORM -->
 <div class="home-container">
 
     <div class="home-card">
 
-        <h1>Contact 📞</h1>
+        <h1>Contact Us 📞</h1>
 
-        <p>Email: yourmail@gmail.com</p>
+        <form method="POST" action="/contact">
 
-        <p>WhatsApp: 0300-0000000</p>
+            <input type="text" name="name" placeholder="Your Name" required
+                   style="width:100%; padding:10px; margin:10px 0;">
 
-        <p>Pakistan 🇵🇰</p>
+            <input type="email" name="email" placeholder="Your Email" required
+                   style="width:100%; padding:10px; margin:10px 0;">
+
+            <textarea name="message" placeholder="Your Message" required
+                      style="width:100%; padding:10px; margin:10px 0; height:120px;"></textarea>
+
+            <button type="submit"
+                    style="padding:10px 20px; background:#4CAF50; color:white; border:none; cursor:pointer;">
+                Send Message
+            </button>
+
+        </form>
 
     </div>
 

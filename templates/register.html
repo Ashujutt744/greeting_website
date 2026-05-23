@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Register</title>
 
@@ -12,102 +15,160 @@
 
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
+    <!-- DARK MODE BUTTON -->
+<button class="dark-toggle"
+onclick="document.body.classList.toggle('dark')">
+🌙
+</button>
+<!-- REGISTER PAGE -->
+<div class="login-page">
 
-    <div class="nav-left">
+    <!-- REGISTER CARD -->
+    <div class="login-card">
 
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
+        <h1>Create Account 🚀</h1>
 
-    </div>
+        <p class="login-text">
+            Build your professional portfolio today
+        </p>
 
-    <div class="nav-right">
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
 
-        <a href="/login">Login</a>
-        <a href="/register">Register</a>
-        <a href="/portfolio">Portfolio</a>
+              <div class="flash {{ category }}">
+                  {{ message }}
+              </div>
 
-    </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
 
-</nav>
+        <!-- FORM -->
+        <form method="POST" enctype="multipart/form-data">
 
+            <!-- NAME -->
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter Full Name"
+                required
+            >
 
-<!-- FLASH MESSAGES -->
-{% with messages = get_flashed_messages(with_categories=true) %}
-  {% if messages %}
-    {% for category, message in messages %}
+            <!-- EMAIL -->
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter Email"
+                required
+            >
 
-      <div class="flash {{ category }}">
-          {{ message }}
-      </div>
+            <!-- PASSWORD -->
+            <div class="password-box">
 
-    {% endfor %}
-  {% endif %}
-{% endwith %}
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter Password"
+                    required
+                >
 
+                <button
+                    type="button"
+                    class="eye-btn"
+                    onclick="togglePassword('password')">
 
-<!-- FORM BOX -->
-<div class="form-box">
+                    👁
 
-    <h2>Create Account</h2>
+                </button>
 
-    <form method="POST" enctype="multipart/form-data">
+            </div>
 
-        <input type="text" name="name" placeholder="Enter Name" required>
+            <!-- CONFIRM PASSWORD -->
+            <div class="password-box">
 
-        <input type="email" name="email" placeholder="Enter Email" required>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Confirm Password"
+                    required
+                >
 
-        <!-- PASSWORD -->
-        <div style="position: relative;">
+                <button
+                    type="button"
+                    class="eye-btn"
+                    onclick="togglePassword('confirm_password')">
 
-            <input type="password" id="password" name="password" placeholder="Enter Password" required>
+                    👁
 
-            <button type="button"
-                onclick="togglePassword('password')"
-                style="position:absolute; right:10px; top:8px; background:none; border:none; cursor:pointer;">
-                👁
+                </button>
+
+            </div>
+
+            <!-- BIO -->
+            <textarea
+                name="bio"
+                placeholder="Write something about yourself"
+                rows="4"></textarea>
+
+            <!-- IMAGE -->
+            <input
+                type="file"
+                name="image"
+            >
+
+            <!-- BUTTON -->
+            <button type="submit" class="login-btn">
+                Register
             </button>
 
-        </div>
+        </form>
 
-        <!-- CONFIRM PASSWORD (NEW) -->
-        <div style="position: relative;">
+        <!-- BOTTOM -->
+        <p class="bottom-text">
+            Already have an account?
+            <a href="/login">Login</a>
+        </p>
 
-            <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required>
-
-            <button type="button"
-                onclick="togglePassword('confirm_password')"
-                style="position:absolute; right:10px; top:8px; background:none; border:none; cursor:pointer;">
-                👁
-            </button>
-
-        </div>
-
-        <textarea name="bio" placeholder="Enter Bio"></textarea>
-
-        <input type="file" name="image">
-
-        <button type="submit">Register</button>
-
-    </form>
+    </div>
 
 </div>
 
-
 <!-- JAVASCRIPT -->
 <script>
+
 function togglePassword(id) {
+
     var input = document.getElementById(id);
 
     if (input.type === "password") {
         input.type = "text";
-    } else {
+    }
+
+    else {
         input.type = "password";
     }
 }
+
 </script>
 
+<script>
+
+setTimeout(() => {
+
+    const flashes = document.querySelectorAll(".flash");
+
+    flashes.forEach(flash => {
+
+        flash.style.display = "none";
+    });
+
+}, 3000);
+
+</script>
 </body>
+
 </html>

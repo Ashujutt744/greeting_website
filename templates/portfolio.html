@@ -1,56 +1,41 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
+{% block content %}
 
-    <title>Portfolio</title>
+<!-- PORTFOLIO SECTION -->
+<section class="portfolio-section">
 
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
-
-</head>
-
-<body>
-
-<!-- NAVBAR -->
-<nav class="navbar">
-
-    <a href="/">Home</a>
-
-    <a href="/add_project">Add Project</a>
-
-    <a href="/edit_profile">Edit Profile</a>
-
-    <a href="/logout">Logout</a>
-
-</nav>
-
-<!-- DARK MODE BUTTON -->
-<button class="dark-toggle"
-onclick="document.body.classList.toggle('dark')">
-🌙
-</button>
-
-<div class="main">
-
-    <!-- PROFILE CARD -->
-    <div class="card">
+    <!-- PROFILE -->
+    <div class="portfolio-profile">
 
         <img
         src="{{ url_for('static', filename='uploads/' + user['image']) }}"
-        class="profile-img"
+        class="portfolio-image"
         >
 
-        <h2>{{ user['name'] }}</h2>
+        <h1>
+            {{ user['name'] }}
+        </h1>
 
-        <p>{{ user['bio'] }}</p>
+        <p>
+            {{ user['bio'] }}
+        </p>
+
+        <br>
+
+        <a href="/edit_profile" class="btn">
+            Edit Profile
+        </a>
 
     </div>
 
-    <!-- SKILLS -->
-    <div class="card">
 
-        <h3>Skills 💻</h3>
+    <!-- SKILLS -->
+    <div class="skills-section">
+
+        <h2>
+            Skills 💻
+        </h2>
 
         <div class="skills">
 
@@ -64,43 +49,96 @@ onclick="document.body.classList.toggle('dark')">
 
     </div>
 
-    <!-- PROJECTS -->
-    <div class="card">
 
-        <h3>Projects 🚀</h3>
+    <!-- SEARCH BOX -->
+    <input
+    type="text"
+    id="projectSearch"
+    placeholder="Search Projects..."
+    class="search-box"
+    onkeyup="searchProjects()"
+    >
+
+
+    <!-- PROJECTS -->
+    <div class="projects-grid">
 
         {% if projects %}
 
             {% for project in projects %}
 
-            <div class="project-box">
+            <div class="project-card project-box">
 
                 <!-- PROJECT IMAGE -->
                 <img
                 src="{{ url_for('static', filename='uploads/' + project['image']) }}"
-                class="project-img"
+                class="project-image"
                 >
 
-                <h4>{{ project['title'] }}</h4>
+                <div class="project-content">
 
-                <p>{{ project['description'] }}</p>
+                    <h2>
+                        {{ project['title'] }}
+                    </h2>
 
-                {% if project['github'] %}
-                <a href="{{ project['github'] }}" target="_blank">
-                    <button>GitHub</button>
-                </a>
-                {% endif %}
+                    <p>
+                        {{ project['description'] }}
+                    </p>
 
-                {% if project['live'] %}
-                <a href="{{ project['live'] }}" target="_blank">
-                    <button>Live Demo</button>
-                </a>
-                {% endif %}
+                    <div class="project-buttons">
 
-                <!-- DELETE -->
-                <a href="/delete_project/{{ project['id'] }}">
-                    <button>Delete</button>
-                </a>
+                        {% if project['github'] %}
+
+                        <a
+                        href="{{ project['github'] }}"
+                        target="_blank"
+                        class="btn">
+                            GitHub
+                        </a>
+
+                        {% endif %}
+
+
+                        {% if project['live'] %}
+
+                        <a
+                        href="{{ project['live'] }}"
+                        target="_blank"
+                        class="btn">
+                            Live Demo
+                        </a>
+
+                        {% endif %}
+
+                        <!-- LIKE -->
+                        <a
+                        href="/like_project/{{ project['id'] }}"
+                        class="btn">
+                            ❤️ {{ project['likes'] }}
+                        </a>
+
+                        <!-- EDIT -->
+<a
+href="/edit_project/{{ project['id'] }}"
+class="btn">
+
+    Edit
+
+</a>
+                        <!-- DELETE -->
+                        <a
+                        href="/delete_project/{{ project['id'] }}"
+                        class="btn delete-btn"
+
+                        onclick="return confirm('Are you sure you want to delete this project?')">
+
+                            Delete
+
+                        </a>
+
+                    </div>
+
+                </div>
 
             </div>
 
@@ -108,13 +146,59 @@ onclick="document.body.classList.toggle('dark')">
 
         {% else %}
 
-            <p>No projects added yet 🚀</p>
+        <div class="no-project">
+
+            <h2>
+                No Projects Added Yet 🚀
+            </h2>
+
+            <p>
+                Start building your professional portfolio now.
+            </p>
+
+            <br>
+
+            <a href="/add_project" class="btn">
+                Add Your First Project
+            </a>
+
+        </div>
 
         {% endif %}
 
     </div>
 
-</div>
+</section>
 
-</body>
-</html>
+
+<!-- SEARCH SCRIPT -->
+<script>
+
+function searchProjects() {
+
+    let input =
+    document.getElementById("projectSearch")
+    .value.toLowerCase();
+
+    let projects =
+    document.querySelectorAll(".project-box");
+
+    projects.forEach(project => {
+
+        let text =
+        project.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+
+            project.style.display = "block";
+
+        } else {
+
+            project.style.display = "none";
+        }
+    });
+}
+
+</script>
+
+{% endblock %}

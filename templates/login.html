@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Login</title>
 
@@ -12,49 +15,37 @@
 
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
+    <!-- DARK MODE BUTTON -->
+<button class="dark-toggle"
+onclick="document.body.classList.toggle('dark')">
+🌙
+</button>
+<!-- LOGIN PAGE -->
+<div class="login-page">
 
-    <div class="nav-left">
-
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-
-    </div>
-
-    <div class="nav-right">
-
-        <a href="/login">Login</a>
-        <a href="/register">Register</a>
-        <a href="/portfolio">Portfolio</a>
-
-    </div>
-
-</nav>
-
-
-<!-- FLASH MESSAGES -->
-{% with messages = get_flashed_messages(with_categories=true) %}
-  {% if messages %}
-    {% for category, message in messages %}
-
-      <div class="flash {{ category }}">
-          {{ message }}
-      </div>
-
-    {% endfor %}
-  {% endif %}
-{% endwith %}
-
-
-<!-- LOGIN CENTER BOX -->
-<div class="login-container">
-
+    <!-- LOGIN CARD -->
     <div class="login-card">
 
-        <h1>Login</h1>
+        <h1>Welcome Back 👋</h1>
 
+        <p class="login-text">
+            Login to manage your portfolio
+        </p>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+
+              <div class="flash {{ category }}">
+                  {{ message }}
+              </div>
+
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <!-- FORM -->
         <form method="POST">
 
             <input
@@ -64,8 +55,8 @@
                 required
             >
 
-            <!-- PASSWORD WITH TOGGLE -->
-            <div style="position: relative;">
+            <!-- PASSWORD -->
+            <div class="password-box">
 
                 <input
                     type="password"
@@ -75,37 +66,64 @@
                     required
                 >
 
-                <button type="button"
-                    onclick="togglePassword('login_password')"
-                    style="position:absolute; right:10px; top:8px; background:none; border:none; cursor:pointer;">
+                <button
+                    type="button"
+                    class="eye-btn"
+                    onclick="togglePassword('login_password')">
+
                     👁
+
                 </button>
 
             </div>
 
-            <button type="submit">
+            <button type="submit" class="login-btn">
                 Login
             </button>
 
         </form>
 
+        <p class="bottom-text">
+            Don’t have an account?
+            <a href="/register">Register</a>
+        </p>
+
     </div>
 
 </div>
 
-
 <!-- JAVASCRIPT -->
 <script>
+
 function togglePassword(id) {
+
     var input = document.getElementById(id);
 
     if (input.type === "password") {
         input.type = "text";
-    } else {
+    }
+
+    else {
         input.type = "password";
     }
 }
+
 </script>
 
+<script>
+
+setTimeout(() => {
+
+    const flashes = document.querySelectorAll(".flash");
+
+    flashes.forEach(flash => {
+
+        flash.style.display = "none";
+    });
+
+}, 3000);
+
+</script>
 </body>
+
 </html>

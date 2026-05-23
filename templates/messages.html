@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Messages Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="nav-left">
+        <a href="/">Home</a>
+        <a href="/portfolio">Portfolio</a>
+        <a href="/messages">Messages</a>
+    </div>
+
+    <div class="nav-right">
+        <a href="/logout">Logout</a>
+    </div>
+
+</nav>
+
+<div class="home-container">
+
+    <div class="home-card">
+
+        <h1>📩 Messages Dashboard</h1>
+
+        {% for msg in messages %}
+
+        <div style="
+            border:1px solid #ddd;
+            padding:15px;
+            margin:10px 0;
+            border-radius:10px;
+            background:white;
+        ">
+
+            {% if msg.seen == 0 %}
+                <span style="color:red; font-weight:bold;">NEW</span>
+            {% endif %}
+
+            <p><b>Name:</b> {{ msg.name }}</p>
+            <p><b>Email:</b> {{ msg.email }}</p>
+            <p><b>Message:</b> {{ msg.message }}</p>
+
+            <a href="/delete_message/{{ msg.id }}"
+               style="color:white; background:red; padding:5px 10px; text-decoration:none; border-radius:5px;">
+               Delete
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

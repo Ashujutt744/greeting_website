@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>MyPortfolio</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- DARK MODE BUTTON -->
+<button class="dark-toggle"
+onclick="document.body.classList.toggle('dark')">
+🌙
+</button>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <!-- LOGO -->
+    <div class="logo">
+        MyPortfolio
+    </div>
+
+    <!-- HAMBURGER -->
+    <div class="menu-toggle"
+    onclick="toggleMenu()">
+
+        ☰
+
+    </div>
+
+    <!-- LINKS -->
+    <div class="links"
+    id="navLinks">
+
+        <a href="/">Home</a>
+
+        {% if session.get("user_id") %}
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/portfolio">Portfolio</a>
+
+            <a href="/add_project">Add Project</a>
+
+            <a href="/contact">Contact</a>
+
+            <a href="/messages">Messages</a>
+
+            <a href="/about">About</a>
+
+            <a href="/logout">Logout</a>
+
+        {% else %}
+
+            <a href="/login">Login</a>
+
+            <a href="/register">Register</a>
+
+            <a href="/contact">Contact</a>
+
+            <a href="/about">About</a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+<!-- FLASH MESSAGES -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+            <div class="flash {{ category }}">
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}
+
+<!-- PAGE CONTENT -->
+<div class="page-content">
+
+    {% block content %}
+
+    {% endblock %}
+
+</div>
+
+<!-- MOBILE NAV SCRIPT -->
+<script>
+
+function toggleMenu() {
+
+    document
+    .getElementById("navLinks")
+    .classList.toggle("show");
+
+}
+
+/* AUTO HIDE FLASH */
+
+setTimeout(() => {
+
+    let flashes =
+    document.querySelectorAll(".flash");
+
+    flashes.forEach(flash => {
+
+        flash.style.display = "none";
+
+    });
+
+}, 3000);
+
+</script>
+
+</body>
+
+</html>

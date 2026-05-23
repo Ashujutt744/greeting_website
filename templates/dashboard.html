@@ -1,37 +1,101 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
-    <title>Dashboard</title>
+{% block content %}
 
-    <link rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}">
-</head>
+<div class="dashboard">
 
-<body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
 
-<div class="navbar">
-    <a href="/">Home</a>
-    <a href="/portfolio">Portfolio</a>
-    <a href="/edit-profile">Edit Profile</a>
-    <a href="/logout">Logout</a>
+        <h2>Dashboard</h2>
+
+        <a href="/">🏠 Home</a>
+
+        <a href="/dashboard">📊 Dashboard</a>
+
+        <a href="/portfolio">💼 Portfolio</a>
+
+        <a href="/messages">📩 Messages</a>
+
+        <a href="/logout">🚪 Logout</a>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <h1>
+                Welcome, {{ session.name }} 👋
+            </h1>
+
+        </div>
+
+        <!-- PROFILE CARD -->
+        <div class="profile-card">
+
+            {% if user.image %}
+
+                <img
+                src="{{ url_for('static', filename='uploads/' + user.image) }}"
+                alt="Profile">
+
+            {% endif %}
+
+            <h2>{{ user.name }}</h2>
+
+            <p>{{ user.bio }}</p>
+
+        </div>
+
+        <!-- STATS -->
+       <div class="stats-container">
+
+    <div class="stats-card">
+
+        <h3>Total Projects</h3>
+
+        <p>
+            {{ total_projects }}
+        </p>
+
+    </div>
+
+    <div class="stats-card">
+
+        <h3>Total Messages</h3>
+
+        <p>
+            {{ total_messages }}
+        </p>
+
+    </div>
+
+    <div class="stats-card">
+
+        <h3>Total Likes</h3>
+
+        <p>
+            ❤️ {{ total_likes }}
+        </p>
+
+    </div>
+
 </div>
 
-<div class="container">
+        <!-- ACTION -->
+        <div class="dashboard-action">
 
-    <h1>Welcome {{ user[1] }} 👋</h1>
+            <a href="/portfolio" class="btn">
+                View Portfolio
+            </a>
 
-    <p>
-        Your dashboard is ready.
-    </p>
+        </div>
 
-    <a href="/edit-profile">
-        <button>
-            Edit Profile
-        </button>
-    </a>
+    </div>
 
 </div>
 
-</body>
-</html>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <h1>
+            Edit Project ✏️
+        </h1>
+
+        <p class="login-text">
+            Update your project details
+        </p>
+
+        <form
+        method="POST"
+        enctype="multipart/form-data">
+
+            <!-- TITLE -->
+            <input
+            type="text"
+            name="title"
+
+            value="{{ project['title'] }}"
+
+            placeholder="Project Title"
+
+            required>
+
+            <!-- DESCRIPTION -->
+            <textarea
+            name="description"
+
+            rows="5"
+
+            placeholder="Project Description"
+
+            required>{{ project['description'] }}</textarea>
+
+            <!-- GITHUB -->
+            <input
+            type="url"
+            name="github"
+
+            value="{{ project['github'] }}"
+
+            placeholder="GitHub Link">
+
+            <!-- LIVE -->
+            <input
+            type="url"
+            name="live"
+
+            value="{{ project['live'] }}"
+
+            placeholder="Live Demo Link">
+
+            <!-- CURRENT IMAGE -->
+            <img
+
+            src="{{ url_for('static', filename='uploads/' + project['image']) }}"
+
+            class="edit-profile-image">
+
+            <!-- NEW IMAGE -->
+            <input
+            type="file"
+            name="image">
+
+            <!-- BUTTON -->
+            <button
+            type="submit"
+            class="btn login-btn">
+
+                Update Project
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,65 +1,71 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
+{% block content %}
 
-    <title>Home</title>
+<!-- DARK MODE BUTTON -->
+<button class="dark-toggle" onclick="document.body.classList.toggle('dark')">
+    🌙
+</button>
 
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
-
-</head>
-
-<body>
-
-<!-- NAVBAR -->
-<nav class="navbar">
-
-    <div class="nav-left">
-
-        <a href="/">Home</a>
-
-        <a href="/about">About</a>
-
-        <a href="/contact">Contact</a>
-
-    </div>
-
-    <div class="nav-right">
-
-        <a href="/login">Login</a>
-
-        <a href="/register">Register</a>
-
-        <!-- FIXED: session compatible -->
-        <a href="/portfolio">Portfolio</a>
-
-    </div>
-
-</nav>
-
-<!-- HERO SECTION -->
-<div class="hero">
+<!-- HERO -->
+<section class="hero">
 
     <div class="hero-box">
 
-        <h1>Welcome To My Website 👋</h1>
+        <h1>Build Your Dream Portfolio 🚀</h1>
 
         <p>
-            Create your professional portfolio website easily
+            Showcase your skills, projects and experience
+            in a modern professional way
         </p>
 
-        <a href="/register">
+        <div class="hero-buttons">
 
-            <button>
-                Get Started
-            </button>
+            <a href="/register" class="btn">
+                Start Building Now
+            </a>
 
-        </a>
+            <a href="/login" class="btn">
+                Login
+            </a>
+
+        </div>
 
     </div>
 
-</div>
+</section>
 
-</body>
-</html>
+<!-- FEATURES -->
+<section class="features-section">
+
+    <h2>Why Choose Us</h2>
+
+    <div class="features-container">
+
+        <div class="feature-card">
+            <h3>Easy Login</h3>
+            <p>Secure authentication system</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Project Upload</h3>
+            <p>Add and manage your projects</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Professional UI</h3>
+            <p>Modern Fiverr-style design</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <p>© 2026 MyPortfolio | Built with Flask</p>
+
+</footer>
+
+{% endblock %}

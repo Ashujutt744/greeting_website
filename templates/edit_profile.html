@@ -1,7 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Edit Profile</title>
 
@@ -12,74 +16,99 @@
 
 <body>
 
+    <!-- DARK MODE BUTTON -->
+<button class="dark-toggle"
+onclick="document.body.classList.toggle('dark')">
+🌙
+</button>
 <!-- NAVBAR -->
 <nav class="navbar">
 
-    <div class="nav-left">
-
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-
+    <div class="logo">
+        MyPortfolio
     </div>
 
-    <div class="nav-right">
+    <div class="links">
 
-        <a href="/login">Login</a>
-        <a href="/register">Register</a>
+        <a href="/">Home</a>
+
         <a href="/portfolio">Portfolio</a>
+
+        <a href="/logout">Logout</a>
 
     </div>
 
 </nav>
 
+<!-- EDIT PROFILE PAGE -->
+<section class="login-page">
 
-<!-- FLASH MESSAGES -->
-{% with messages = get_flashed_messages(with_categories=true) %}
-  {% if messages %}
-    {% for category, message in messages %}
+    <div class="login-card">
 
-      <div class="flash {{ category }}">
-          {{ message }}
-      </div>
+        <h1>Edit Profile ✏️</h1>
 
-    {% endfor %}
-  {% endif %}
-{% endwith %}
+        <p class="login-text">
+            Update your profile professionally
+        </p>
 
-
-<!-- EDIT PROFILE FORM -->
-<div class="form-box">
-
-    <h2>Edit Profile ✏️</h2>
-
-    <form method="POST" enctype="multipart/form-data">
-
-        <!-- NAME -->
-        <input
-            type="text"
-            name="name"
-            value="{{ user['name'] }}"
-            placeholder="Enter Name"
-            required
+        <!-- CURRENT IMAGE -->
+        <img
+        src="{{ url_for('static', filename='uploads/' + user['image']) }}"
+        class="edit-profile-image"
         >
 
-        <!-- BIO -->
-        <textarea
-            name="bio"
-            placeholder="Enter Bio"
-        >{{ user['bio'] }}</textarea>
+        <!-- FORM -->
+        <form method="POST" enctype="multipart/form-data">
 
-        <!-- IMAGE -->
-        <input type="file" name="image">
+            <!-- NAME -->
+            <input
+                type="text"
+                name="name"
+                value="{{ user['name'] }}"
+                placeholder="Enter Name"
+                required
+            >
 
-        <button type="submit">
-            Update Profile
-        </button>
+            <!-- BIO -->
+            <textarea
+                name="bio"
+                placeholder="Enter Bio"
+                rows="5"
+            >{{ user['bio'] }}</textarea>
 
-    </form>
+            <!-- IMAGE -->
+            <input
+                type="file"
+                name="image"
+            >
 
-</div>
+            <!-- BUTTON -->
+            <button
+                type="submit"
+                class="login-btn"
+            >
+                Update Profile
+            </button>
 
+        </form>
+
+    </div>
+
+</section>
+
+<script>
+
+setTimeout(() => {
+
+    const flashes = document.querySelectorAll(".flash");
+
+    flashes.forEach(flash => {
+
+        flash.style.display = "none";
+    });
+
+}, 3000);
+
+</script>
 </body>
 </html>
