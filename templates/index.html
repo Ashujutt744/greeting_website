@@ -2,30 +2,44 @@
 
 {% block content %}
 
-<!-- DARK MODE BUTTON -->
-<button class="dark-toggle" onclick="document.body.classList.toggle('dark')">
-    🌙
-</button>
+<!-- =========================
+     HERO SECTION
+========================= -->
 
-<!-- HERO -->
 <section class="hero">
 
-    <div class="hero-box">
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline class="hero-video">
+  <source src="{{ url_for('static', filename='hero.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
 
-        <h1>Build Your Dream Portfolio 🚀</h1>
+    <!-- Dark Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Hero Content -->
+    <div class="hero-box" data-aos="fade-up">
+
+        <span class="hero-tag">
+            🚀 Portfolio Builder 2026
+        </span>
+
+        <h1>
+            Build Your Dream Portfolio
+        </h1>
 
         <p>
             Showcase your skills, projects and experience
-            in a modern professional way
+            with a modern, responsive and professional portfolio website.
         </p>
 
         <div class="hero-buttons">
 
             <a href="/register" class="btn">
-                Start Building Now
+                Start Building
             </a>
 
-            <a href="/login" class="btn">
+            <a href="/login" class="btn-outline">
                 Login
             </a>
 
@@ -35,36 +49,92 @@
 
 </section>
 
-<!-- FEATURES -->
+<!-- =========================
+     FEATURES SECTION
+========================= -->
+
 <section class="features-section">
 
-    <h2>Why Choose Us</h2>
+    <h2 data-aos="fade-up">
+        Why Choose Us
+    </h2>
 
     <div class="features-container">
 
-        <div class="feature-card">
-            <h3>Easy Login</h3>
-            <p>Secure authentication system</p>
+        <div class="feature-card" data-aos="zoom-in">
+
+            <i class="fa-solid fa-user-shield fa-3x"></i>
+
+            <h3>Secure Login</h3>
+
+            <p>
+                Authentication system with secure user access.
+            </p>
+
         </div>
 
-        <div class="feature-card">
-            <h3>Project Upload</h3>
-            <p>Add and manage your projects</p>
+        <div class="feature-card" data-aos="zoom-in" data-aos-delay="100">
+
+            <i class="fa-solid fa-folder-open fa-3x"></i>
+
+            <h3>Project Management</h3>
+
+            <p>
+                Upload and manage your portfolio projects easily.
+            </p>
+
         </div>
 
-        <div class="feature-card">
-            <h3>Professional UI</h3>
-            <p>Modern Fiverr-style design</p>
+        <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+
+            <i class="fa-solid fa-laptop-code fa-3x"></i>
+
+            <h3>Modern UI</h3>
+
+            <p>
+                Beautiful animations and premium responsive design.
+            </p>
+
         </div>
 
     </div>
 
 </section>
 
-<!-- FOOTER -->
+<!-- =========================
+     ABOUT SECTION
+========================= -->
+
+<section class="about-preview">
+
+    <div class="about-content" data-aos="fade-right">
+
+        <h2>
+            About This Platform
+        </h2>
+
+        <p>
+            Create a stunning online portfolio in minutes and
+            showcase your work with confidence.
+        </p>
+
+        <a href="/about" class="btn">
+            Learn More
+        </a>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
 <footer class="footer">
 
-    <p>© 2026 MyPortfolio | Built with Flask</p>
+    <p>
+        © 2026 MyPortfolio | Built with Flask
+    </p>
 
 </footer>
 
