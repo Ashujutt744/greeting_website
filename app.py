@@ -3,11 +3,13 @@ import sqlite3
 import os
 import bcrypt
 import uuid
+from dotenv import load_dotenv
 
 app = Flask(__name__)
+load_dotenv()
 
 # SECRET KEY
-app.secret_key = "my_super_secure_secret_key_2026"
+app.secret_key = os.getenv("SECRET_KEY")
 
 # UPLOAD FOLDER
 UPLOAD_FOLDER = "static/uploads"
