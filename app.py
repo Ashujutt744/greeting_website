@@ -62,6 +62,8 @@ def register():
 
         file = request.files.get("image")
 
+    
+    
         # PASSWORD CHECK
         if password != confirm_password:
 
