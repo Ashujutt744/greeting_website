@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, redirect, session, flash
+from werkzeug.utils import secure_filename
 import sqlite3
 import os
 import bcrypt
@@ -11,6 +12,10 @@ load_dotenv()
 # SECRET KEY
 app.secret_key = os.getenv("SECRET_KEY")
 
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = True
+ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
 # UPLOAD FOLDER
 UPLOAD_FOLDER = "static/uploads"
 
@@ -94,24 +99,33 @@ def register():
             password.encode("utf-8"),
             bcrypt.gensalt()
         ).decode("utf-8")
+    # IMAGE UPLOAD
+    if file and file.filename != "":
 
-        # IMAGE UPLOAD
-        if file and file.filename != "":
+        filename = secure_filename(file.filename)
+        extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
 
-            filename = file.filename
+        if extension not in ALLOWED_EXTENSIONS:
 
-            unique_name = (
-                str(uuid.uuid4()) + filename
+            conn.close()
+
+            flash(
+                "Only PNG, JPG, JPEG, and WEBP images are allowed!",
+                "error"
             )
 
-            image = unique_name
+            return redirect("/register")
 
-            filepath = os.path.join(
-                app.config["UPLOAD_FOLDER"],
-                image
-            )
+        unique_name = f"{uuid.uuid4()}.{extension}"
 
-            file.save(filepath)
+        image = unique_name
+
+        filepath = os.path.join(
+            app.config["UPLOAD_FOLDER"],
+            image
+        )
+
+        file.save(filepath)
 
         # INSERT USER
         conn.execute("""
@@ -459,23 +473,33 @@ def add_project():
 
         image = "default_project.png"
 
-        # IMAGE
-        if file and file.filename != "":
+           # IMAGE
+    if file and file.filename != "":
 
-            filename = file.filename
+        filename = secure_filename(file.filename)
+        extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
 
-            unique_name = (
-                str(uuid.uuid4()) + filename
+        if extension not in ALLOWED_EXTENSIONS:
+
+            conn.close()
+
+            flash(
+                "Only PNG, JPG, JPEG, and WEBP images are allowed!",
+                "error"
             )
 
-            image = unique_name
+            return redirect("/add_project")
 
-            filepath = os.path.join(
-                app.config["UPLOAD_FOLDER"],
-                image
-            )
+        unique_name = f"{uuid.uuid4()}.{extension}"
 
-            file.save(filepath)
+        image = unique_name
+
+        filepath = os.path.join(
+            app.config["UPLOAD_FOLDER"],
+            image
+        )
+
+        file.save(filepath)
 
         conn.execute("""
 
@@ -634,23 +658,33 @@ def edit_project(project_id):
 
         file = request.files.get("image")
 
-        # NEW IMAGE
-        if file and file.filename != "":
+           # NEW IMAGE
+    if file and file.filename != "":
 
-            filename = file.filename
+        filename = secure_filename(file.filename)
+        extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
 
-            unique_name = (
-                str(uuid.uuid4()) + filename
+        if extension not in ALLOWED_EXTENSIONS:
+
+            conn.close()
+
+            flash(
+                "Only PNG, JPG, JPEG, and WEBP images are allowed!",
+                "error"
             )
 
-            image = unique_name
+            return redirect(f"/edit_project/{project_id}")
 
-            filepath = os.path.join(
-                app.config["UPLOAD_FOLDER"],
-                image
-            )
+        unique_name = f"{uuid.uuid4()}.{extension}"
 
-            file.save(filepath)
+        image = unique_name
+
+        filepath = os.path.join(
+            app.config["UPLOAD_FOLDER"],
+            image
+        )
+
+        file.save(filepath)
 
         conn.execute("""
 
@@ -720,23 +754,33 @@ def edit_profile():
 
         file = request.files.get("image")
 
-        # IMAGE
-        if file and file.filename != "":
+           # IMAGE
+    if file and file.filename != "":
 
-            filename = file.filename
+        filename = secure_filename(file.filename)
+        extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
 
-            unique_name = (
-                str(uuid.uuid4()) + filename
+        if extension not in ALLOWED_EXTENSIONS:
+
+            conn.close()
+
+            flash(
+                "Only PNG, JPG, JPEG, and WEBP images are allowed!",
+                "error"
             )
 
-            image = unique_name
+            return redirect("/edit_profile")
 
-            filepath = os.path.join(
-                app.config["UPLOAD_FOLDER"],
-                image
-            )
+        unique_name = f"{uuid.uuid4()}.{extension}"
 
-            file.save(filepath)
+        image = unique_name
+
+        filepath = os.path.join(
+            app.config["UPLOAD_FOLDER"],
+            image
+        )
+
+        file.save(filepath)
 
         conn.execute("""
 
