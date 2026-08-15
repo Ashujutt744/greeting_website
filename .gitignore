@@ -2,3 +2,7 @@
 __pycache__/
 database_backup.db
 database.db
+# Local backup files
+static/style_backup*.css
+templates/*_backup*.html
+templates/base_before_*.html
