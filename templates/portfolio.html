@@ -110,31 +110,27 @@
 
                         {% endif %}
 
-                        <!-- LIKE -->
-                        <a
-                        href="/like_project/{{ project['id'] }}"
-                        class="btn">
-                            ❤️ {{ project['likes'] }}
-                        </a>
-
-                        <!-- EDIT -->
+              <!-- LIKE -->
 <a
-href="/edit_project/{{ project['id'] }}"
-class="btn">
-
-    Edit
-
+    href="/like_project/{{ project['id'] }}"
+    class="btn like-btn">
+    ♥ {{ project['likes'] }}
 </a>
-                        <!-- DELETE -->
-                        <a
-                        href="/delete_project/{{ project['id'] }}"
-                        class="btn delete-btn"
 
-                        onclick="return confirm('Are you sure you want to delete this project?')">
+<!-- EDIT -->
+<a
+    href="/edit_project/{{ project['id'] }}"
+    class="btn edit-btn">
+    Edit
+</a>
 
-                            Delete
-
-                        </a>
+<!-- DELETE -->
+<a
+    href="/delete_project/{{ project['id'] }}"
+    class="btn delete-btn"
+    onclick="return confirm('Are you sure you want to delete this project?')">
+    Delete
+</a>
 
                     </div>
 

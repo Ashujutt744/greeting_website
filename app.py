@@ -49,21 +49,12 @@ def register():
     if request.method == "POST":
 
         name = request.form.get("name")
-
         email = request.form.get("email")
-
         password = request.form.get("password")
-
-        confirm_password = request.form.get(
-            "confirm_password"
-        )
-
+        confirm_password = request.form.get("confirm_password")
         bio = request.form.get("bio")
-
         file = request.files.get("image")
 
-    
-    
         # PASSWORD CHECK
         if password != confirm_password:
 
@@ -101,54 +92,57 @@ def register():
             password.encode("utf-8"),
             bcrypt.gensalt()
         ).decode("utf-8")
-    # IMAGE UPLOAD
-    if file and file.filename != "":
 
-        filename = secure_filename(file.filename)
-        extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+        # IMAGE UPLOAD
+        if file and file.filename != "":
 
-        if extension not in ALLOWED_EXTENSIONS:
+            filename = secure_filename(file.filename)
 
-            conn.close()
-
-            flash(
-                "Only PNG, JPG, JPEG, and WEBP images are allowed!",
-                "error"
+            extension = (
+                filename.rsplit(".", 1)[-1].lower()
+                if "." in filename
+                else ""
             )
 
-            return redirect("/register")
+            if extension not in ALLOWED_EXTENSIONS:
 
-        unique_name = f"{uuid.uuid4()}.{extension}"
+                conn.close()
 
-        image = unique_name
+                flash(
+                    "Only PNG, JPG, JPEG, and WEBP images are allowed!",
+                    "error"
+                )
 
-        filepath = os.path.join(
-            app.config["UPLOAD_FOLDER"],
-            image
-        )
+                return redirect("/register")
 
-        file.save(filepath)
+            unique_name = f"{uuid.uuid4()}.{extension}"
+
+            image = unique_name
+
+            filepath = os.path.join(
+                app.config["UPLOAD_FOLDER"],
+                image
+            )
+
+            file.save(filepath)
 
         # INSERT USER
-        conn.execute("""
-
+        conn.execute(
+            """
             INSERT INTO users
             (name, email, password, bio, image)
-
             VALUES (?, ?, ?, ?, ?)
-
-        """, (
-
-            name,
-            email,
-            hashed_password,
-            bio,
-            image
-
-        ))
+            """,
+            (
+                name,
+                email,
+                hashed_password,
+                bio,
+                image
+            )
+        )
 
         conn.commit()
-
         conn.close()
 
         flash(
@@ -445,11 +439,11 @@ def public_portfolio(user_id):
 
 
 # ADD PROJECT
+
 @app.route("/add_project", methods=["GET", "POST"])
 def add_project():
 
     if "user_id" not in session:
-
         return redirect("/login")
 
     conn = get_db_connection()
@@ -462,51 +456,51 @@ def add_project():
     if request.method == "POST":
 
         title = request.form.get("title")
-
-        description = request.form.get(
-            "description"
-        )
-
+        description = request.form.get("description")
         github = request.form.get("github")
-
         live = request.form.get("live")
 
         file = request.files.get("image")
 
         image = "default_project.png"
 
-           # IMAGE
-    if file and file.filename != "":
+        # IMAGE UPLOAD
+        if file and file.filename != "":
 
-        filename = secure_filename(file.filename)
-        extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+            filename = secure_filename(file.filename)
 
-        if extension not in ALLOWED_EXTENSIONS:
-
-            conn.close()
-
-            flash(
-                "Only PNG, JPG, JPEG, and WEBP images are allowed!",
-                "error"
+            extension = (
+                filename.rsplit(".", 1)[-1].lower()
+                if "." in filename
+                else ""
             )
 
-            return redirect("/add_project")
+            if extension not in ALLOWED_EXTENSIONS:
 
-        unique_name = f"{uuid.uuid4()}.{extension}"
+                conn.close()
 
-        image = unique_name
+                flash(
+                    "Only PNG, JPG, JPEG, and WEBP images are allowed!",
+                    "error"
+                )
 
-        filepath = os.path.join(
-            app.config["UPLOAD_FOLDER"],
-            image
-        )
+                return redirect("/add_project")
 
-        file.save(filepath)
+            unique_name = f"{uuid.uuid4()}.{extension}"
 
-        conn.execute("""
+            image = unique_name
 
+            filepath = os.path.join(
+                app.config["UPLOAD_FOLDER"],
+                image
+            )
+
+            file.save(filepath)
+
+        # INSERT PROJECT
+        conn.execute(
+            """
             INSERT INTO projects
-
             (
                 user_id,
                 title,
@@ -515,19 +509,17 @@ def add_project():
                 live,
                 image
             )
-
             VALUES (?, ?, ?, ?, ?, ?)
-
-        """, (
-
-            session["user_id"],
-            title,
-            description,
-            github,
-            live,
-            image
-
-        ))
+            """,
+            (
+                session["user_id"],
+                title,
+                description,
+                github,
+                live,
+                image
+            )
+        )
 
         conn.commit()
 
@@ -615,14 +607,11 @@ def delete_project(project_id):
 
 
 # EDIT PROJECT
-@app.route(
-    "/edit_project/<int:project_id>",
-    methods=["GET", "POST"]
-)
+
+@app.route("/edit_project/<int:project_id>", methods=["GET", "POST"])
 def edit_project(project_id):
 
     if "user_id" not in session:
-
         return redirect("/login")
 
     conn = get_db_connection()
@@ -644,27 +633,38 @@ def edit_project(project_id):
 
         return redirect("/portfolio")
 
-    if request.method == "POST":
+    # GET REQUEST
+    if request.method == "GET":
 
-        title = request.form.get("title")
+        conn.close()
 
-        description = request.form.get(
-            "description"
+        return render_template(
+            "edit_project.html",
+            project=project
         )
 
-        github = request.form.get("github")
+    # POST REQUEST
+    title = request.form.get("title")
+    description = request.form.get("description")
+    github = request.form.get("github")
+    live = request.form.get("live")
 
-        live = request.form.get("live")
+    # Keep old image if no new image is uploaded
+    image = project["image"]
+    old_image = project["image"]
 
-        image = project["image"]
+    file = request.files.get("image")
 
-        file = request.files.get("image")
-
-           # NEW IMAGE
+    # NEW IMAGE
     if file and file.filename != "":
 
         filename = secure_filename(file.filename)
-        extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+
+        extension = (
+            filename.rsplit(".", 1)[-1].lower()
+            if "." in filename
+            else ""
+        )
 
         if extension not in ALLOWED_EXTENSIONS:
 
@@ -675,7 +675,9 @@ def edit_project(project_id):
                 "error"
             )
 
-            return redirect(f"/edit_project/{project_id}")
+            return redirect(
+                f"/edit_project/{project_id}"
+            )
 
         unique_name = f"{uuid.uuid4()}.{extension}"
 
@@ -688,55 +690,79 @@ def edit_project(project_id):
 
         file.save(filepath)
 
-        conn.execute("""
-
-            UPDATE projects
-
-            SET
+    # UPDATE PROJECT
+    conn.execute(
+        """
+        UPDATE projects
+        SET
             title = ?,
             description = ?,
             github = ?,
             live = ?,
             image = ?
-
-            WHERE id = ?
-
-        """, (
-
+        WHERE id = ?
+        """,
+        (
             title,
             description,
             github,
             live,
             image,
             project_id
-
-        ))
-
-        conn.commit()
-
-        conn.close()
-
-        flash(
-            "Project updated successfully!",
-            "success"
         )
+    )
 
-        return redirect("/portfolio")
+    conn.commit()
+
+    # DELETE OLD IMAGE ONLY IF:
+    # 1. A new image was uploaded
+    # 2. There was an old image
+    # 3. The old and new images are different
+    # 4. No other project is using the old image
+    if (
+        file
+        and file.filename != ""
+        and old_image
+        and old_image != image
+    ):
+
+        remaining_projects = conn.execute(
+            """
+            SELECT COUNT(*) AS count
+            FROM projects
+            WHERE image = ? AND id != ?
+            """,
+            (
+                old_image,
+                project_id
+            )
+        ).fetchone()
+
+        if remaining_projects["count"] == 0:
+
+            old_filepath = os.path.join(
+                app.config["UPLOAD_FOLDER"],
+                old_image
+            )
+
+            if os.path.exists(old_filepath):
+                os.remove(old_filepath)
 
     conn.close()
 
-    return render_template(
-        "edit_project.html",
-        project=project
+    flash(
+        "Project updated successfully!",
+        "success"
     )
 
+    return redirect("/portfolio")
 
 # EDIT PROFILE
+
 @app.route("/edit_profile", methods=["GET", "POST"])
 def edit_profile():
 
     if "user_id" not in session:
-
         return redirect("/login")
 
     conn = get_db_connection()
@@ -746,21 +772,37 @@ def edit_profile():
         (session["user_id"],)
     ).fetchone()
 
-    if request.method == "POST":
+    if not user:
+        conn.close()
+        flash("User not found!", "error")
+        return redirect("/login")
 
-        name = request.form.get("name")
+    # GET REQUEST
+    if request.method == "GET":
+        conn.close()
+        return render_template(
+            "edit_profile.html",
+            user=user
+        )
 
-        bio = request.form.get("bio")
+    # POST REQUEST
+    name = request.form.get("name")
+    bio = request.form.get("bio")
 
-        image = user["image"]
+    image = user["image"]
 
-        file = request.files.get("image")
+    file = request.files.get("image")
 
-           # IMAGE
+    # NEW PROFILE IMAGE
     if file and file.filename != "":
 
         filename = secure_filename(file.filename)
-        extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+
+        extension = (
+            filename.rsplit(".", 1)[-1].lower()
+            if "." in filename
+            else ""
+        )
 
         if extension not in ALLOWED_EXTENSIONS:
 
@@ -784,46 +826,35 @@ def edit_profile():
 
         file.save(filepath)
 
-        conn.execute("""
-
-            UPDATE users
-
-            SET
+    # UPDATE PROFILE
+    conn.execute(
+        """
+        UPDATE users
+        SET
             name = ?,
             bio = ?,
             image = ?
-
-            WHERE id = ?
-
-        """, (
-
+        WHERE id = ?
+        """,
+        (
             name,
             bio,
             image,
             session["user_id"]
-
-        ))
-
-        conn.commit()
-
-        conn.close()
-
-        flash(
-            "Profile updated successfully!",
-            "success"
         )
-
-        return redirect("/portfolio")
-
-    conn.close()
-
-    return render_template(
-        "edit_profile.html",
-        user=user
     )
 
+    conn.commit()
+    conn.close()
 
+    flash(
+        "Profile updated successfully!",
+        "success"
+    )
+
+    return redirect("/dashboard")
 # LOGOUT
+
 @app.route("/logout")
 def logout():
 
